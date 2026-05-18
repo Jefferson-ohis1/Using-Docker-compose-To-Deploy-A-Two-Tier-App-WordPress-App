@@ -1,0 +1,39 @@
+services:
+    db:
+        image: mysql:5.7
+        container_name: db_container
+        environment:
+            MYSQL_ROOT_PASSWORD: root
+            MYSQL_DATABASE: db
+            MYSQL_USER: user 
+            MYSQL_PASSWORD: password 
+        ports:
+            - 3306:3306
+        volumes:
+            - db_volume:/var/lib/mysql
+        restart: always
+
+    backend:
+        image: wordpress:latest
+        container_name: wordpress
+        environment:
+            WORDPRESS_DB_HOST: db:3306
+            WORDPRESS_DB_USER: user
+            WORDPRESS_DB_PASSWORD: password
+            WORDPRESS_DB_NAME: db
+        ports:
+            - 8080:80
+        volumes:
+            - wordpress:/var/www/html
+        depends_on:
+            - db
+
+volumes:
+    db_volume:
+    wordpress:
+
+
+
+
+
+        
